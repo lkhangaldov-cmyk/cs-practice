@@ -15,7 +15,7 @@ def main():
     with open(log_path, "r", encoding="utf-8") as log:
         counts = count_levels(log)
 
-    total = sum(counts[level] for level in ("DEBUG", "INFO", "WARNING", "ERROR"))
+    total = sum(counts.values())
     error_count = counts["ERROR"]
     broken_count = counts["BROKEN"]
 
