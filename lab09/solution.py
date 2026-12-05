@@ -30,11 +30,11 @@ def celsius_to_fahrenheit(values):
     return val_copy * 9 / 5 + 32
 
 
-vector = make_hours()
-vector_new = change_vector(vector)
-vector_3 = cap_above(vector, 10)
-vector_4 = celsius_to_fahrenheit(vector)
-print(vector)
-print(vector_new)
-print(vector_3)
-print(vector_4)
+# vector = make_hours()
+# vector_new = change_vector(vector)
+# vector_3 = cap_above(vector, 10)
+# vector_4 = celsius_to_fahrenheit(vector)
+# print(vector)
+# print(vector_new)
+# print(vector_3)
+# print(vector_4)
