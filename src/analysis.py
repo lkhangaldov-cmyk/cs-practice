@@ -1,3 +1,4 @@
+import numpy as np
 from load_data import ROOT, load_data
 
 
@@ -56,3 +57,18 @@ def answers(rows):
         gap = data["Europe"] - data["Asia"]
         lines.append(f"Европа минус Азия в {year}: {gap:.2f} года")
     return lines
+
+
+def numpy_answers(rows):
+    values = np.array([row["lifeExp"] for row in rows])
+    above_average = values[values > values.mean()]
+    table = np.array([[row["lifeExp"], row["gdpPercap"]] for row in rows])
+    return [
+        "\nNumPy",
+        f"Форма массива: {values.shape}",
+        f"Среднее: {values.mean():.2f}, максимум: {values.max():.2f}",
+        f"Строк выше среднего: {len(above_average)}",
+        f"Форма таблицы: {table.shape}",
+        "Первые три строки (lifeExp, gdpPercap):",
+        str(table[:3, :2]),
+    ]
