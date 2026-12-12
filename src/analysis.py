@@ -72,3 +72,15 @@ def numpy_answers(rows):
         "Первые три строки (lifeExp, gdpPercap):",
         str(table[:3, :2]),
     ]
+
+
+def main():
+    rows = load_data()
+    text = "\n".join(answers(rows) + numpy_answers(rows))
+    print(text)
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results/answers.txt").write_text(text + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
