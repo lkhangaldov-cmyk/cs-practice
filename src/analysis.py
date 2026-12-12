@@ -22,3 +22,37 @@ def group_means(rows, key):
 def by_continent(rows, year):
     selected = [row for row in rows if row["year"] == year]
     return group_means(selected, "continent")
+
+
+def answers(rows):
+    years = group_means(rows, "year")
+    first = min(years)
+    last = max(years)
+    start = by_continent(rows, first)
+    end = by_continent(rows, last)
+    growth = {}
+    for name in end:
+        growth[name] = end[name] - start[name]
+
+    leader = max(end, key=end.get)
+    fastest = max(growth, key=growth.get)
+    values = [row["lifeExp"] for row in rows]
+    # Оценка ВВП страны в миллиардах долларов
+    gdp = [row["pop"] * row["gdpPercap"] / 10**9 for row in rows]
+    lines = [
+        f"Строк без заголовка: {len(rows)}",
+        f"Средняя ожидаемая продолжительность жизни: {mean(values):.2f} года",
+        f"Средний ВВП по строкам: {mean(gdp):.2f} млрд долларов",
+        "Средние по странам, лет:",
+    ]
+    for year in years:
+        lines.append(f"{year}: {years[year]:.2f}")
+    lines.append(f"Континент | {first} | {last} | прирост (лет)")
+    for name in end:
+        lines.append(f"{name} | {start[name]:.2f} | {end[name]:.2f} | {growth[name]:.2f}")
+    lines.append(f"Лидер в {last}: {leader}, {end[leader]:.2f} года")
+    lines.append(f"Максимальный рост: {fastest}, {growth[fastest]:.2f} года")
+    for year, data in [(first, start), (last, end)]:
+        gap = data["Europe"] - data["Asia"]
+        lines.append(f"Европа минус Азия в {year}: {gap:.2f} года")
+    return lines
