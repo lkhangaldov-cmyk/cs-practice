@@ -1,3 +1,4 @@
+from charts import draw
 import numpy as np
 from load_data import ROOT, load_data
 
@@ -78,6 +79,9 @@ def main():
     rows = load_data()
     text = "\n".join(answers(rows) + numpy_answers(rows))
     print(text)
+    years = sorted(set(row["year"] for row in rows))
+    series = {year: by_continent(rows, year) for year in years}
+    draw(rows, series)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/answers.txt").write_text(text + "\n", encoding="utf-8")
 
