@@ -39,3 +39,20 @@ def draw(rows, series):
         ax.text(bar.get_x() + bar.get_width()/2, value + 0.4, f"{value:.2f}", ha="center")
     save(fig, ax, "growth.png", f"Прирост ожидаемой продолжительности жизни за {years[0]}–{last} гг.",
          "Континент", "Изменение среднего, лет")
+
+    recent = [row for row in rows if row["year"] == last]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.hist([row["lifeExp"] for row in recent], bins=range(35, 91, 5),
+            color="#008477", edgecolor="white")
+    save(fig, ax, "hist.png", f"Распределение стран в {last} году",
+         "Ожидаемая продолжительность жизни, лет", "Число стран")
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for name, color in zip(names, colors):
+        group = [row for row in recent if row["continent"] == name]
+        x = [row["gdpPercap"] for row in group]
+        y = [row["lifeExp"] for row in group]
+        ax.scatter(x, y, color=color, label=names[name], alpha=0.8)
+    ax.legend(frameon=False, loc="lower right")
+    save(fig, ax, "scatter.png", f"ВВП на душу населения и продолжительность жизни в {last} году",
+         "ВВП на человека, долл. США", "Ожидаемая продолжительность жизни, лет")
