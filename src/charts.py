@@ -30,3 +30,12 @@ def draw(rows, series):
     ax.legend(ncol=3, frameon=False, loc="lower right")
     save(fig, ax, "trend.png", "Ожидаемая продолжительность жизни при рождении",
          "Год", "Среднее по странам, лет")
+
+    fig, ax = plt.subplots(figsize=(8, 4))
+    growth = [series[last][k] - series[years[0]][k] for k in names]
+    bars = ax.bar(list(names.values()), growth, color=colors, width=0.65)
+    ax.set_ylim(0, max(growth) * 1.15)
+    for bar, value in zip(bars, growth):
+        ax.text(bar.get_x() + bar.get_width()/2, value + 0.4, f"{value:.2f}", ha="center")
+    save(fig, ax, "growth.png", f"Прирост ожидаемой продолжительности жизни за {years[0]}–{last} гг.",
+         "Континент", "Изменение среднего, лет")
