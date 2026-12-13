@@ -1,1 +1,8 @@
+preparation/
+STATUS.md
+defense.md
+dashboard/README.md
+.venv/
+.mpl/
 __pycache__/
+*.pyc

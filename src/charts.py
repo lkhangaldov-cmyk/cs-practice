@@ -1,3 +1,6 @@
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from load_data import ROOT
 
@@ -42,8 +45,12 @@ def draw(rows, series):
 
     recent = [row for row in rows if row["year"] == last]
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.hist([row["lifeExp"] for row in recent], bins=range(35, 91, 5),
-            color="#008477", edgecolor="white")
+    bounds = range(35, 86, 5)
+    counts, edges, bars = ax.hist([row["lifeExp"] for row in recent], bins=bounds,
+                                 color="#008477", edgecolor="white")
+    ax.set_xticks(bounds)
+    ax.set_ylim(0, max(counts) + 5)
+    ax.bar_label(bars, padding=3)
     save(fig, ax, "hist.png", f"Распределение стран в {last} году",
          "Ожидаемая продолжительность жизни, лет", "Число стран")
 

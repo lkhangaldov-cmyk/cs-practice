@@ -62,11 +62,13 @@ def answers(rows):
 
 def numpy_answers(rows):
     values = np.array([row["lifeExp"] for row in rows])
-    above_average = values[values > values.mean()]
+    mask = values > values.mean()
+    above_average = values[mask]
     table = np.array([[row["lifeExp"], row["gdpPercap"]] for row in rows])
     return [
         "\nNumPy",
         f"Форма массива: {values.shape}",
+        f"Форма маски: {mask.shape}",
         f"Среднее: {values.mean():.2f}, максимум: {values.max():.2f}",
         f"Строк выше среднего: {len(above_average)}",
         f"Форма таблицы: {table.shape}",
@@ -79,8 +81,11 @@ def main():
     rows = load_data()
     text = "\n".join(answers(rows) + numpy_answers(rows))
     print(text)
-    years = sorted(set(row["year"] for row in rows))
-    series = {year: by_continent(rows, year) for year in years}
+    series = {}
+    for row in rows:
+        year = row["year"]
+        if year not in series:
+            series[year] = by_continent(rows, year)
     draw(rows, series)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/answers.txt").write_text(text + "\n", encoding="utf-8")
