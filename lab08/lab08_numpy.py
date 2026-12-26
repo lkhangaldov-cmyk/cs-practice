@@ -127,7 +127,6 @@ print(matrix)
 print("Измененная матрица:")
 print(changed_matrix)
 
-
 numbers = np.arange(0, 12)
 
 table = numbers.reshape(3, 4)
