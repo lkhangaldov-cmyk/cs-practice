@@ -16,7 +16,3 @@ def main():
     print(len(records))
     print(invalid_count)
     print(f"{averages[city]:.1f}" if city else "0.0")
-
-
-if __name__ == "__main__":
-    main()

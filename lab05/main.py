@@ -32,7 +32,3 @@ def main():
 
     with open(report_path, "w", encoding="utf-8") as report_file:
         report_file.write(report)
-
-
-if __name__ == "__main__":
-    main()

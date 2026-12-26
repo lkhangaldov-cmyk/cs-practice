@@ -6,7 +6,6 @@ LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR"}
 def parse_event(line: str) -> dict:
     """Разбирает строку журнала и возвращает time, level и message."""
     parts = line.strip().split(maxsplit=2)
-
     if len(parts) != 3:
         raise ValueError("Некорректный формат строки")
 
